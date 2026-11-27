@@ -1,0 +1,12 @@
+const $=id=>document.getElementById(id);let selected=[];
+const saved=(()=>{try{return JSON.parse(sessionStorage.getItem('pb_config')||'{}')}catch{return {}}})();$('workerUrl').value=saved.url||'';$('accessKey').value=saved.key||'';
+$('saveConfig').onclick=()=>{let url=$('workerUrl').value.trim().replace(/\/$/,''),key=$('accessKey').value.trim();if(!url.startsWith('https://'))return setStatus('آدرس Worker باید با https:// شروع شود.');sessionStorage.setItem('pb_config',JSON.stringify({url,key}));setStatus('تنظیمات برای این نشست ذخیره شد.');};
+$('pickBtn').onclick=()=> $('files').click();$('files').onchange=e=>{selected=Array.from(e.target.files||[]);renderSummary();};
+function renderSummary(){const total=selected.reduce((n,f)=>n+f.size,0);$('fileSummary').textContent=selected.length?`${selected.length} فایل انتخاب شده · ${formatBytes(total)}`:'هنوز فایلی انتخاب نشده است.';$('sendBtn').disabled=!selected.length;}
+function formatBytes(b){if(b<1024)return b+' B';if(b<1024*1024)return (b/1024).toFixed(1)+' KB';return (b/1024/1024).toFixed(1)+' MB';}
+function setStatus(t){$('status').textContent=t;}
+function log(t,kind=''){let el=document.createElement('div');el.textContent=t;el.className=kind;$('log').prepend(el);}
+$('sendBtn').onclick=async()=>{let cfg;try{cfg=JSON.parse(sessionStorage.getItem('pb_config')||'{}')}catch{}if(!cfg?.url||!cfg.key){setStatus('ابتدا آدرس Worker و کلید را تنظیم و ذخیره کن.');return;}if(!selected.length)return;let btn=$('sendBtn');btn.disabled=true;$('log').innerHTML='';let done=0,success=0;$('progressBar').style.width='0%';$('progressText').textContent=`0 / ${selected.length}`;setStatus('ارسال شروع شد. تا پایان صفحه را نبند.');
+for(const f of selected){try{if(f.size>50*1024*1024)throw new Error('حجم بیش از ۵۰ مگابایت است.');let fd=new FormData();fd.append('file',f,f.name);fd.append('caption',f.name);let res=await fetch(cfg.url+'/upload',{method:'POST',headers:{'X-Backup-Key':cfg.key},body:fd});let data=await res.json().catch(()=>({}));if(!res.ok||!data.ok)throw new Error(data.error||`HTTP ${res.status}`);success++;log('ارسال شد: '+f.name,'ok');}catch(err){log('خطا: '+f.name+' — '+(err.message||'نامشخص'),'error');}finally{done++;$('progressBar').style.width=(done/selected.length*100)+'%';$('progressText').textContent=`${done} / ${selected.length}`;}}
+setStatus(`پایان فرآیند: ${success} فایل از ${selected.length} فایل با موفقیت ارسال شد.`);btn.disabled=false;};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));

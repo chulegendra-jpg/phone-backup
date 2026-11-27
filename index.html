@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="پشتیبان‌گیری از عکس‌ها و ویدیوها به کانال خصوصی تلگرام">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<title>Phone Backup</title>
+</head>
+<body>
+<header><div class="brand"><div class="logo">PB</div><div><h1>Phone Backup</h1><p>پشتیبان‌گیری امن در تلگرام</p></div></div><span class="badge">نسخه شخصی</span></header>
+<main>
+<section class="intro"><div class="eyebrow">PERSONAL BACKUP</div><h2>خاطراتت را<br><span>پشتیبان بگیر.</span></h2><p>عکس‌ها و ویدیوهای انتخابی خودت را مستقیماً به کانال خصوصی تلگرام ارسال کن.</p></section>
+<section class="panel setup"><h3>تنظیم اتصال</h3><label>آدرس Worker<div class="input-wrap"><input id="workerUrl" type="url" placeholder="https://your-worker.workers.dev" autocomplete="url"></div></label><label>کلید دسترسی<div class="input-wrap"><input id="accessKey" type="password" placeholder="کلید تعریف‌شده در Worker" autocomplete="off"></div></label><div class="hint">این اطلاعات فقط در حافظه همین مرورگر ذخیره می‌شود.</div><button class="secondary" id="saveConfig">ذخیره تنظیمات</button></section>
+<section class="panel"><h3>انتخاب فایل‌ها</h3><div class="picker" id="dropArea"><div class="picker-icon">＋</div><strong>عکس‌ها و ویدیوها را انتخاب کن</strong><p>از گالری گوشی یا فایل‌ها</p><input id="files" type="file" accept="image/*,video/*" multiple><button id="pickBtn">انتخاب فایل</button><small>ارسال مستقیم فایل‌ها؛ هر فایل حداکثر ۵۰ مگابایت</small></div><div id="fileSummary" class="summary">هنوز فایلی انتخاب نشده است.</div><button class="send" id="sendBtn" disabled>ارسال به تلگرام <span>↗</span></button></section>
+<section class="panel progress-panel"><div class="progress-head"><h3>وضعیت ارسال</h3><span id="progressText">۰ / ۰</span></div><div class="bar"><div id="progressBar"></div></div><div id="status" class="status">برای شروع، تنظیمات اتصال را وارد و فایل انتخاب کن.</div><div id="log" class="log" aria-live="polite"></div></section>
+<section class="notice"><strong>مهم درباره امنیت</strong><p>فایل‌ها به کانال تلگرامی که در Worker تنظیم کرده‌ای ارسال می‌شوند. کلید بات را هرگز داخل سایت یا GitHub قرار نده. این نسخه فایل‌ها را فقط وقتی خودت انتخاب کنی ارسال می‌کند؛ ارسال خودکار پس‌زمینه و دسترسی کامل دائمی به گالری در PWA تضمین‌شدنی نیست.</p></section>
+</main><footer>Phone Backup · ابزار شخصی · رایگان</footer><script src="app.js"></script>
+</body></html>
